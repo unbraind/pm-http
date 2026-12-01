@@ -4,7 +4,8 @@
 
 ### Dependencies
 
-- Bump @types/node
+- Bump eslint
+- Bump @types/node from 26.6.6 to 26.6.11 in the dependencies group ([#68](https://github.com/unbraind/pm-http/pull/68))
 
 ## 2026.11.26 - 2026-11-27
 
