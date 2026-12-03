@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 2026.12.3 - 2026-12-03
 
 ### Dependencies
 
-- Bump cross-spawn from 7.0.6 to 7.1.2
+- Bump the pm-toolchain group with 3 updates ([#72](https://github.com/unbraind/pm-http/pull/72))
+- Bump cross-spawn from 7.0.6 to 7.1.2 ([#70](https://github.com/unbraind/pm-http/pull/70))
 - Bump eslint from 10.15.0 to 10.16.0 in the dependencies group ([#69](https://github.com/unbraind/pm-http/pull/69))
 - Bump @types/node from 26.6.6 to 26.6.11 in the dependencies group ([#68](https://github.com/unbraind/pm-http/pull/68))
 
