@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.4 - 2026-12-04
+
+### Dependencies
+
+- Bump @unbrained/pm-cli ([#75](https://github.com/unbraind/pm-http/pull/75))
+- Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#74](https://github.com/unbraind/pm-http/pull/74))
+- Bump unbraind/pm-github/.github/workflows/pm-github-sync.yml ([#73](https://github.com/unbraind/pm-http/pull/73))
+
 ## 2026.12.3 - 2026-12-03
 
 ### Dependencies
