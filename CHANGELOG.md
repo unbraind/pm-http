@@ -4,7 +4,7 @@
 
 ### Dependencies
 
-- Bump the pm-toolchain group with 2 updates
+- Bump the pm-toolchain group with 2 updates ([#78](https://github.com/unbraind/pm-http/pull/78))
 - Bump @unbrained/pm-cli ([#75](https://github.com/unbraind/pm-http/pull/75))
 - Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#74](https://github.com/unbraind/pm-http/pull/74))
 - Bump unbraind/pm-github/.github/workflows/pm-github-sync.yml ([#73](https://github.com/unbraind/pm-http/pull/73))
