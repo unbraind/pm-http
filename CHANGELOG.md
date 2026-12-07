@@ -1,6 +1,12 @@
 # Changelog
 
-## 2026.12.4 - 2026-12-04
+## Unreleased
+
+### Dependencies
+
+- Bump the dependencies group with 3 updates
+
+## 2026.12.4 - 2026-12-05
 
 ### Dependencies
 
