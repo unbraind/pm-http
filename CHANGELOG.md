@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 2026.12.8 - 2026-12-08
 
 ### Dependencies
 
-- Bump the dependencies group with 3 updates
+- Bump the codeql-action group across 1 directory with 2 updates ([#62](https://github.com/unbraind/pm-http/pull/62))
+- Bump the dependencies group with 3 updates ([#81](https://github.com/unbraind/pm-http/pull/81))
 
 ## 2026.12.4 - 2026-12-05
 
