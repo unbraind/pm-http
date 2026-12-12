@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- Clear the moderate glob advisories in the development dependency graph ([pm-http-y21a](https://github.com/unbraind/pm-http/blob/main/.agents/pm/tasks/pm-http-y21a.toon))
+
 ## 2026.12.11 - 2026-12-11
 
 ### Dependencies
