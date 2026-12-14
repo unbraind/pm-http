@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.14 - 2026-12-14
+
+### Dependencies
+
+- Bump the dependencies group with 2 updates ([#93](https://github.com/unbraind/pm-http/pull/93))
+
 ## 2026.12.12 - 2026-12-12
 
 ### Security
