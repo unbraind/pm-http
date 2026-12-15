@@ -39,7 +39,7 @@
 - Bump the codeql-action group across 1 directory with 2 updates ([#62](https://github.com/unbraind/pm-http/pull/62))
 - Bump the dependencies group with 3 updates ([#81](https://github.com/unbraind/pm-http/pull/81))
 
-## 2026.12.4 - 2026-12-05
+## 2026.12.4 - 2026-12-04
 
 ### Dependencies
 
@@ -57,13 +57,13 @@
 - Bump eslint from 10.15.0 to 10.16.0 in the dependencies group ([#69](https://github.com/unbraind/pm-http/pull/69))
 - Bump @types/node from 26.6.6 to 26.6.11 in the dependencies group ([#68](https://github.com/unbraind/pm-http/pull/68))
 
-## 2026.11.26 - 2026-11-27
+## 2026.11.26 - 2026-11-26
 
 ### Dependencies
 
 - Bump unbraind/pm-ops/.github/workflows/daily-release.yml from 2026.11.18 to 2026.11.22 ([#63](https://github.com/unbraind/pm-http/pull/63))
 
-## 2026.11.24 - 2026-11-25
+## 2026.11.24 - 2026-11-24
 
 ### Fixed
 
@@ -78,7 +78,7 @@
 - Bump @babel/parser from 8.1.2 to 8.1.3 in the dependencies group ([#58](https://github.com/unbraind/pm-http/pull/58))
 - Bump the pm-toolchain group with 3 updates ([#54](https://github.com/unbraind/pm-http/pull/54))
 
-## 2026.11.20 - 2026-11-21
+## 2026.11.20 - 2026-11-20
 
 ### Dependencies
 
@@ -99,7 +99,7 @@
 ### Fixed
 
 - Keep sync changelog regeneration consistent with the release gate ([pm-http-sync-changelog](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-sync-changelog.toon))
-- Distinguish exact serialized byte costs from heuristic token estimates in difference packets ([pm-http-33ck](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-33ck.toon)) ([pm-http-github-3c83aae34e57-5](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-github-3c83aae34e57-5.toon))
+- Distinguish exact serialized byte costs from heuristic token estimates in difference packets ([pm-http-33ck](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-33ck.toon))
 
 ### Other
 
@@ -109,31 +109,6 @@
 - Publish pm-http as @unbrained/pm-http ([pm-http-scoped-npm-name](https://github.com/unbraind/pm-http/blob/main/.agents/pm/chores/pm-http-scoped-npm-name.toon))
 - Split quick PR checks from exhaustive ARM64 deep CI ([pm-http-ci-v2](https://github.com/unbraind/pm-http/blob/main/.agents/pm/tasks/pm-http-ci-v2.toon))
 
-### Dependencies
+### Closed
 
-- Bump the pm-toolchain group with 2 updates ([#43](https://github.com/unbraind/pm-http/pull/43))
-- Bump eslint ([#42](https://github.com/unbraind/pm-http/pull/42))
-- Bump @unbrained/pm-cli ([#41](https://github.com/unbraind/pm-http/pull/41))
-- Bump pm-changelog ([#39](https://github.com/unbraind/pm-http/pull/39))
-- Bump the pm-toolchain group with 2 updates ([#36](https://github.com/unbraind/pm-http/pull/36))
-- Bump the dependencies group with 2 updates ([#37](https://github.com/unbraind/pm-http/pull/37))
-- Bump the codeql-action group across 1 directory with 2 updates ([#27](https://github.com/unbraind/pm-http/pull/27))
-- Bump @unbrained/pm-cli ([#29](https://github.com/unbraind/pm-http/pull/29))
-- Bump @unbrained/pm-cli ([#25](https://github.com/unbraind/pm-http/pull/25))
-- Bump unbraind/pm-github/.github/workflows/pm-github-sync.yml ([#28](https://github.com/unbraind/pm-http/pull/28))
-- Bump jscpd ([#26](https://github.com/unbraind/pm-http/pull/26))
-- Bump the pm-toolchain group with 2 updates ([#24](https://github.com/unbraind/pm-http/pull/24))
-- Bump the pm-toolchain group with 3 updates ([#23](https://github.com/unbraind/pm-http/pull/23))
-- Bump the pm-toolchain group with 2 updates ([#20](https://github.com/unbraind/pm-http/pull/20))
-- Bump the codeql-action group across 1 directory with 2 updates ([#2](https://github.com/unbraind/pm-http/pull/2))
-- Bump unbraind/pm-github/.github/workflows/pm-github-sync.yml ([#19](https://github.com/unbraind/pm-http/pull/19))
-- Bump @unbrained/pm-cli ([#17](https://github.com/unbraind/pm-http/pull/17))
-- Bump @babel/parser ([#18](https://github.com/unbraind/pm-http/pull/18))
-- Bump @unbrained/pm-cli ([#16](https://github.com/unbraind/pm-http/pull/16))
-- Bump the pm-toolchain group across 1 directory with 3 updates ([#15](https://github.com/unbraind/pm-http/pull/15))
-- Bump eslint ([#14](https://github.com/unbraind/pm-http/pull/14))
-- Bump the pm-toolchain group across 1 directory with 2 updates ([#9](https://github.com/unbraind/pm-http/pull/9))
-- Bump the dependencies group with 2 updates ([#10](https://github.com/unbraind/pm-http/pull/10))
-- Bump the pm-toolchain group with 2 updates ([#6](https://github.com/unbraind/pm-http/pull/6))
-- Bump the pm-toolchain group across 1 directory with 2 updates ([#3](https://github.com/unbraind/pm-http/pull/3))
-- Bump jscpd ([#4](https://github.com/unbraind/pm-http/pull/4))
+- Closed: Expose exact packet byte costs and distinguish heuristic units from tokenizer counts ([pm-http-github-3c83aae34e57-5](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-github-3c83aae34e57-5.toon))
