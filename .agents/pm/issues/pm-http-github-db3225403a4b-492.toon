@@ -2,12 +2,17 @@ id: pm-http-github-db3225403a4b-492
 title: Use incremental c8 coverage merging in the remaining package gates
 description: "GH issue #492: https://github.com/unbraind/pm-ops/issues/492 · author @unbraind · created 2026-12-14T14:45:54Z · updated 2026-12-15T15:38:40Z"
 type: Issue
-status: open
+status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-ops#492","github_author:unbraind"
 created_at: "2026-12-14T14:45:54Z"
-updated_at: "2026-12-16T01:54:55.813Z"
+updated_at: "2026-12-16T03:01:03.243Z"
+closed_at: "2026-12-16T03:01:03.179Z"
+completed_at: "2026-12-16T03:01:03.179Z"
 author: pm-github
+resolution: Implemented and merged in #100 (0730c11).
+expected_result: The change described by this item is on main.
+actual_result: "Merged in #100 as 0730c11; checks successful at head b3bb673: CodeQL, codeql, test (22), test (26)."
 comments[3]{created_at,author,text}:
   "2026-12-16T01:41:27.177Z",codex-agent,"Scope is this package’s shared npm and Bun coverage launcher. Reproduce the c8 batch loader failure under a bounded heap, compare both reporter modes on one captured corpus, and check threshold failure and report invalidation in a fixture project."
   "2026-12-16T01:43:40.176Z",codex-agent,Reproduced before changing the launcher. Node v24.19.0 with c8 12.0.0 exhausted a 64 MiB reporter heap on complementary branch tests and 24 excluded counter reports. The focused regression failed 0/1 with the batch launcher.
@@ -19,6 +24,7 @@ tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
   node --test --test-concurrency=2 test/tooling.test.ts,project,codex-agent,"2026-12-16T01:46:22.590Z",local_mutation,perf/c8-incremental-1216
 docs[1]{path,scope}:
   docs/ci-tiers.md,project
+close_reason: "Delivered by #100 \"Merge c8 coverage reports incrementally\" (merged as 0730c11). Checks successful at the PR head b3bb673: CodeQL, codeql, test (22), test (26)."
 github_close_reason: ""
 github_closed_at: ""
 github_created_at: "2026-12-14T14:45:54Z"
