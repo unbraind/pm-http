@@ -2,12 +2,17 @@ id: pm-http-github-3c83aae34e57-99
 title: Restore published changelog entries before shipping the merged 2026.12.16 release
 description: "GH issue #99: https://github.com/unbraind/pm-http/issues/99 · author @unbraind · created 2026-12-16T00:33:37Z · updated 2026-12-16T00:33:53Z"
 type: Issue
-status: open
+status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-http#99","github_author:unbraind"
 created_at: "2026-12-16T00:33:37Z"
-updated_at: "2026-12-16T02:43:57.280Z"
+updated_at: "2026-12-16T03:07:18.730Z"
+closed_at: "2026-12-16T03:07:18.588Z"
+completed_at: "2026-12-16T03:07:18.588Z"
 author: pm-github
+resolution: Implemented and merged in #102 (b6fbddc).
+expected_result: The change described by this item is on main.
+actual_result: "Merged in #102 as b6fbddc; checks successful at head ec27b14: CodeQL, codeql, test (22), test (26)."
 comments[5]{created_at,author,text}:
   "2026-12-16T02:33:33.977Z",codex-agent,"Reproduced at faf7f5d and dcf8c7e. Both omit the 26 dependency bullets present in the 2026.11.19 block carried by the verified 2026.12.15 npm package and tag, and carry the old standalone packet-cost close reference. Four headings differ from their own tags. The pinned 2026.12.12 changelog gate passes on the faulty file, so an independent tag comparison is needed. Plan: use reviewed published-section overrides and a release-tag regression test."
   "2026-12-16T02:35:37.192Z",codex-agent,"Date provenance clarification: all four headings at faf7f5d and dcf8c7e already equal their own tags. The 2026.12.15 tag and artifact carry the shifted dates, and the 2026.12.15 generator's latest-copy rule would bring them back without the four explicit overrides. The 2026.11.19 dependency bullets first shipped in the 2026.11.24 tag, and the 2026.12.04 tag is the first with the second packet-cost reference attached to the fix bullet. Its 2026.11.19 block matches the 2026.12.15 artifact exactly."
@@ -24,6 +29,7 @@ tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
 docs[2]{path,scope}:
   CHANGELOG.md,project
   README.md,project
+close_reason: "Delivered by #102 \"Restore published pm-http changelog entries\" (merged as b6fbddc). Checks successful at the PR head ec27b14: CodeQL, codeql, test (22), test (26)."
 github_close_reason: ""
 github_closed_at: ""
 github_created_at: "2026-12-16T00:33:37Z"
