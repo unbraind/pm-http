@@ -1,15 +1,16 @@
 id: pm-http-github-3c83aae34e57-99
 title: Restore published changelog entries before shipping the merged 2026.12.16 release
-description: "GH issue #99: https://github.com/unbraind/pm-http/issues/99 · author @unbraind · created 2026-12-16T00:33:37Z · updated 2026-12-16T00:33:53Z"
+description: "GH issue #99: https://github.com/unbraind/pm-http/issues/99 · author @unbraind · state reason completed · created 2026-12-16T00:33:37Z · updated 2026-12-16T02:59:24Z"
 type: Issue
 status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-http#99","github_author:unbraind"
 created_at: "2026-12-16T00:33:37Z"
-updated_at: "2026-12-16T03:07:18.730Z"
-closed_at: "2026-12-16T03:07:18.588Z"
-completed_at: "2026-12-16T03:07:18.588Z"
+updated_at: "2026-12-16T17:19:19.132Z"
+closed_at: "2026-12-16T02:59:24Z"
+completed_at: "2026-12-16T02:59:24Z"
 author: pm-github
+release: v2026.12.16
 resolution: Implemented and merged in #102 (b6fbddc).
 expected_result: The change described by this item is on main.
 actual_result: "Merged in #102 as b6fbddc; checks successful at head ec27b14: CodeQL, codeql, test (22), test (26)."
@@ -29,15 +30,15 @@ tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
 docs[2]{path,scope}:
   CHANGELOG.md,project
   README.md,project
-close_reason: "Delivered by #102 \"Restore published pm-http changelog entries\" (merged as b6fbddc). Checks successful at the PR head ec27b14: CodeQL, codeql, test (22), test (26)."
-github_close_reason: ""
-github_closed_at: ""
+close_reason: "Closed on GitHub as completed on 2026-12-16T02:59:24Z; closing PR https://github.com/unbraind/pm-http/pull/102 (\"Restore published pm-http changelog entries\")"
+github_close_reason: "Closed on GitHub as completed on 2026-12-16T02:59:24Z; closing PR https://github.com/unbraind/pm-http/pull/102 (\"Restore published pm-http changelog entries\")"
+github_closed_at: "2026-12-16T02:59:24Z"
 github_created_at: "2026-12-16T00:33:37Z"
 github_link_only: false
 github_number: 99
-github_release: ""
-github_state: open
-github_state_reason: unspecified
-github_updated_at: "2026-12-16T00:33:53Z"
+github_release: v2026.12.16
+github_state: closed
+github_state_reason: completed
+github_updated_at: "2026-12-16T02:59:24Z"
 github_url: "https://github.com/unbraind/pm-http/issues/99"
-body: "[Release PR #98](https://github.com/unbraind/pm-http/pull/98) merged as `faf7f5ddb0bf740c69ab78e75a080adb7acc03ca`. npm still reported `@unbrained/pm-http@2026.12.15` at verification. Its npm SHA-512 verified and `package/CHANGELOG.md` matched [v2026.12.15](https://github.com/unbraind/pm-http/blob/v2026.12.15/CHANGELOG.md) byte-for-byte.\n\nRead-only comparison against `CHANGELOG.md` at that exact merge and prior base `dcf8c7e86c6026eb8799f21db1d6bc6e4a656893`: 26 published dependency bullets (e.g. [#43](https://github.com/unbraind/pm-http/pull/43) and [#4](https://github.com/unbraind/pm-http/pull/4)) are absent in both files, and the 2026.11.19 packet-cost entry no longer carries its second reference in place. Four other historical headings changed display dates. This inherited drift is not introduced by the release merge, but that merge would carry it into the next npm artifact. Exact merge build/typecheck and 3 focused package-metadata/README tests passed; the issue is published release history, not runtime.\n\nExpected: preserve historical entries and references unless explicitly corrected with tag-backed evidence. Restore the missing lines or account for each verified disposition, compare generated and packed notes against the existing artifact, run the downstream changelog check, and verify stable regeneration. Related downstream rollout: https://github.com/unbraind/pm-changelog/issues/522."
+body: "[Release PR #98](https://github.com/unbraind/pm-http/pull/98) merged as `faf7f5ddb0bf740c69ab78e75a080adb7acc03ca`. npm still reported `@unbrained/pm-http@2026.12.15` at verification. Its npm SHA-512 verified and `package/CHANGELOG.md` matched [v2026.12.15](https://github.com/unbraind/pm-http/blob/v2026.12.15/CHANGELOG.md) byte-for-byte.\n\nRead-only comparison against `CHANGELOG.md` at that exact merge and prior base `dcf8c7e86c6026eb8799f21db1d6bc6e4a656893`: 26 published dependency bullets (e.g. [#43](https://github.com/unbraind/pm-http/pull/43) and [#4](https://github.com/unbraind/pm-http/pull/4)) are absent in both files, and the 2026.11.19 packet-cost entry no longer carries its second reference in place. Four other historical headings changed display dates. This inherited drift is not introduced by the release merge, but that merge would carry it into the next npm artifact. Exact merge build/typecheck and 3 focused package-metadata/README tests passed; the issue is published release history, not runtime.\n\nExpected: preserve historical entries and references unless explicitly corrected with tag-backed evidence. Restore the missing lines or account for each verified disposition, compare generated and packed notes against the existing artifact, run the downstream changelog check, and verify stable regeneration. Related downstream rollout: https://github.com/unbraind/pm-changelog/issues/522.\n\n---\n\n### GitHub comments (2)\n\n> **@coderabbitai[bot]** (2026-12-16T00:33:53Z)\n>\n> <!-- coderabbit-ai-generated:v1 -->\n> \n> <!-- This is an auto-generated issue plan by CodeRabbit -->\n> <details>\n> <summary>🔗 Related PRs</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> unbraind/pm-http#55 - Regenerate the changelog after the v2026.11.20 re-release moved the tag date [merged]\n> unbraind/pm-http#56 - Keep published dependency updates in the generated changelog [merged]\n> </dd>\n> </dl>\n> </details>\n> \n> ---\n> <details>\n> <summary>📝 Issue Planner</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>\n> \n> - [ ] <!-- {\"checkboxId\":\"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9\"} --> Create Plan\n> </dd>\n> </dl>\n> </details>\n> \n> \n> ---\n> <details>\n> <summary> 🧪 Issue enrichment is currently in open beta.</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> \n> You can configure auto-planning by selecting labels in the issue_enrichment configuration.\n> \n> To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`:\n> ```yaml\n> issue_enrichment:\n>   auto_enrich:\n>     enabled: false\n> ```\n> </dd>\n> </dl>\n> </details>\n> \n> 💬 Have feedback or questions? Drop into our [discord](https://discord.gg/coderabbit)!\n\n> **@unbraind** (2026-12-16T02:53:51Z)\n>\n> Fix in #102, verified independently: 2026.11.19 now equals the published v2026.12.15 copy, the four drifted headings equal their own tags, and every other section equals the 12.15 copy. Order from here: #101 (pm-ops pin bump; retirement fails on v2026.12.06), then #102, then retire the refused merged release #98 and prepare v2026.12.16 from the restored main."
