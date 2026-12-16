@@ -2,13 +2,18 @@ id: pm-http-ci-v2
 title: Split quick PR checks from exhaustive ARM64 deep CI
 description: "Fleet CI v2, companion pm-cli-website-dyhg. Preserve required test (22), test (26), codeql and existing fork-safe PR runner routing. Use one quick npm gate on Node 26, floor tests on 22 and full npm/Bun gates on the ARM64 deep pool. Preserve exact byte-boundary contracts and coverage thresholds."
 type: Task
-status: in_progress
+status: closed
 priority: 2
 tags[3]: ci,"gh:unbraind/pm-http#34",performance
 created_at: "2026-11-15T15:18:55.062Z"
-updated_at: "2026-11-15T19:03:55.013Z"
+updated_at: "2026-12-16T03:04:20.334Z"
+closed_at: "2026-12-16T03:04:20.180Z"
+completed_at: "2026-12-16T03:04:20.180Z"
 author: codex-sol
 acceptance_criteria: Every existing gate remains in a documented tier; PR names and ARM64 routing remain unchanged; quick coverage thresholds remain unchanged
+resolution: Implemented and merged in #102 (b6fbddc).
+expected_result: The change described by this item is on main.
+actual_result: "Merged in #102 as b6fbddc; checks successful at head ec27b14: CodeQL, codeql, test (22), test (26)."
 comments[6]{created_at,author,text}:
   "2026-11-15T15:18:58.879Z",codex-sol,"No existing CI or flaky-gate item matched; release-caller rollout is explicitly out of scope. Latest successful main 43712552108: test (26) wall 35m16s/execution 32m41s, test (22) wall 88m36s/execution 21m21s. Slowest exact byte-boundary test took 128.12-129.86s; concurrent admission 63.74-63.85s. These finite product boundary fixtures remain complete. Only two repetitive 128-case generated corpora get quick prefixes. Required CodeQL stays unfiltered; release workflows and verifier scripts stay unchanged."
   "2026-11-15T15:22:01.112Z",codex-sol,"PR routing expression and fork guard are preserved byte-for-byte. Both PR/deep local setups skip hosted cache restoration and use the image Bun. Cheap docs CI retains strict health, identity, changelog, tooling/docs tests and the exact public package allowlist. The packed acceptance already proves npm/Bun/npx/bunx and SDK installs. All scaled values are harness-only, with the process budget validated before spawn; product timeoutMs and DNS contracts stay unchanged. Strict YAML parse passed; actionlint is unavailable. Local quick coverage is running directly; full depth is reserved for deep CI."
@@ -31,4 +36,5 @@ tests[3]{command,scope,timeout_seconds,provenance{author,created_at,source_kind,
   "npm run typecheck && npm run lint --if-present && npm run build && npm run build:test && PM_TEST_DEPTH=quick node --test --test-concurrency=2 test/lifecycle.test.ts test/depth.test.ts test/workflow.test.ts test/tooling.test.ts test/release-workflow.test.ts && node --input-type=module -e 'import {readFileSync,readdirSync} from \"node:fs\"; import {parseDocument} from \"yaml\"; for(const file of readdirSync(\".github/workflows\").filter(f=>/\\.ya?ml$/.test(f))){ const d=parseDocument(readFileSync(\".github/workflows/\"+file,\"utf8\"),{uniqueKeys:true}); if(d.errors.length) throw new Error(file+\": \"+d.errors.join(\";\")); } console.log(\"Strict workflow YAML passed\");'",project,900,codex-sol,"2026-11-15T18:57:02.222Z",local_mutation,ci/quick-pr-tier-deep-local-tier
 docs[1]{path,scope}:
   docs/ci-tiers.md,project
+close_reason: "Delivered by #102 \"Restore published pm-http changelog entries\" (merged as b6fbddc). Checks successful at the PR head ec27b14: CodeQL, codeql, test (22), test (26)."
 body: ""
