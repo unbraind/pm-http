@@ -206,3 +206,9 @@ releases on `main`. The trusted publisher authorizes the workflow to publish to 
 GitHub issue sync regenerates through `changelog:automation`, which runs the
 same full generator that `changelog:check` verifies. This caller script keeps
 the reusable workflow from injecting a different pending-release policy.
+
+Published changelog sections retain their release-tag text. The reviewed
+`pmChangelog.publishedSectionOverrides` entries select the original date headings
+for four releases. The 2026.11.19 section retains the later published dependency
+bullets and packet-cost reference placement verified against the 2026.12.15 tag.
+Fetch tags before running `npm run changelog:full` and `npm run changelog:check`.
