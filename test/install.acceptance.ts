@@ -21,10 +21,18 @@ assert.equal(packed[0].name, '@unbrained/pm-http');
 assert.match(packed[0].filename, /^unbrained-pm-http-.*\.tgz$/u);
 const bunPack = join(root, 'bun-pack'); await mkdir(bunPack);
 await execute(repository, 'bun', ['pm', 'pack', '--ignore-scripts', '--destination', bunPack, '--quiet']);
-const bunMetadata = JSON.parse(await execute(repository, 'tar', ['-xOf', join(bunPack, packed[0].filename), 'package/package.json']));
+const bunTarball = join(bunPack, packed[0].filename);
+const bunMetadata = JSON.parse(await execute(repository, 'tar', ['-xOf', bunTarball, 'package/package.json']));
 assert.equal(bunMetadata.name, packed[0].name);
 assert.ok(packed[0].files.every(file => /^(dist\/|manifest\.json$|package\.json$|README\.md$|ARCHITECTURE\.md$|docs\/real-data\.md$|LICENSE$|CHANGELOG\.md$)/.test(file.path)));
 const tarball = join(root, packed[0].filename); const hash = createHash('sha256').update(await readFile(tarball)).digest('hex');
+
+test('npm and Bun archives contain the repository changelog', async () => {
+  const changelog = await readFile(join(repository, 'CHANGELOG.md'), 'utf8');
+  for (const archive of [tarball, bunTarball]) {
+    assert.equal(await execute(repository, 'tar', ['-xOf', archive, 'package/CHANGELOG.md']), changelog);
+  }
+});
 
 for (const manager of ['npm', 'bun']) test(`one packed artifact: ${manager} and ${manager === 'npm' ? 'npx' : 'bunx'} no-git investigation`, async t => {
   let calls = 0; const s = await server(t, (_req, res) => { calls++; res.writeHead(200, { 'content-type': 'application/vnd.api+json' }); res.end('{"ok":true}'); });

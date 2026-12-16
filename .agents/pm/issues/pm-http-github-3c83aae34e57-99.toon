@@ -1,0 +1,37 @@
+id: pm-http-github-3c83aae34e57-99
+title: Restore published changelog entries before shipping the merged 2026.12.16 release
+description: "GH issue #99: https://github.com/unbraind/pm-http/issues/99 · author @unbraind · created 2026-12-16T00:33:37Z · updated 2026-12-16T00:33:53Z"
+type: Issue
+status: open
+priority: 2
+tags[2]: "gh:unbraind/pm-http#99","github_author:unbraind"
+created_at: "2026-12-16T00:33:37Z"
+updated_at: "2026-12-16T02:43:57.280Z"
+author: pm-github
+comments[5]{created_at,author,text}:
+  "2026-12-16T02:33:33.977Z",codex-agent,"Reproduced at faf7f5d and dcf8c7e. Both omit the 26 dependency bullets present in the 2026.11.19 block carried by the verified 2026.12.15 npm package and tag, and carry the old standalone packet-cost close reference. Four headings differ from their own tags. The pinned 2026.12.12 changelog gate passes on the faulty file, so an independent tag comparison is needed. Plan: use reviewed published-section overrides and a release-tag regression test."
+  "2026-12-16T02:35:37.192Z",codex-agent,"Date provenance clarification: all four headings at faf7f5d and dcf8c7e already equal their own tags. The 2026.12.15 tag and artifact carry the shifted dates, and the 2026.12.15 generator's latest-copy rule would bring them back without the four explicit overrides. The 2026.11.19 dependency bullets first shipped in the 2026.11.24 tag, and the 2026.12.04 tag is the first with the second packet-cost reference attached to the fix bullet. Its 2026.11.19 block matches the 2026.12.15 artifact exactly."
+  "2026-12-16T02:42:49.390Z",codex-agent,"Per-section evidence from 12 first-parent tags. Unified diff against each own tag is 0 bytes for v2026.12.15 (1 URL, also equals the verified npm section), v2026.12.14 (1), v2026.12.12 (1), v2026.12.11 (1), v2026.12.10 (3), v2026.12.08 (2), v2026.12.04 (4), v2026.12.03 (4), v2026.11.26 (1), v2026.11.24 (4) and v2026.11.20 (2). The v2026.11.19 own-tag unified diff is 3806 bytes. It adds 26 dependency PR URLs and preserves the existing packet-cost URL once on the fix line. The selected v2026.12.15 and first consolidated v2026.12.04 copies both diff at 0 bytes. The restored 2026.11.19 section has 40 URL occurrences and SHA-256 c381082e628bc8a1ec96545a8b33785d17c80aa0d14ed4342332279df4020019. Published URLs equal the npm artifact in order and text (64 of 64, 26 restored, zero removed). Only the 2026.11.19 section changes against main. The unpublished 2026.12.16 section matches main byte for byte."
+  "2026-12-16T02:42:52.572Z",codex-agent,"Revert proof in a disposable checkout. Restoring the main changelog failed the 2026.11.19 tag regression (11/12 pass). Removing only the override map with the new generator kept the four dates exposed to the latest published copy, causing changelog:check to exit 1 and regeneration to fail exactly those four tag tests (8/12 pass). The corrected file passed 12/12, as did the pinned PM linked test. npm, Bun, JSON and decoded TOON previews agree on the full Markdown and four tag receipts, with zero displacements. Two full generations matched, changelog:check passed, and npm and Bun each packed 47 allowlisted files. Both archived changelogs match the regenerated SHA-256 c54b54ebb5bdb80c2d63a0e569d6c7b306f8c0e62de0b8dfc8d6c6121c279087."
+  "2026-12-16T02:43:57.279Z",codex-agent,"Targeted Node run: 80/80 across eight files, zero skipped. It includes the sync caller, own-tag oracle, package identity and documentation, tooling, merge-driver bootstrap, and npm/Bun archive and installed-consumer acceptance. Typecheck, lint and build passed. A tarball made with the original main changelog fails the byte comparison against the regenerated file. The scoped release-notes output matches the existing pending section and the prepend preview preserves all 12 published sections. Local strict PM health with the host's global extensions reports a host-version mismatch for pm-github. CI checks the PR head independently at the existing release thresholds. CI branch runs: https://github.com/unbraind/pm-http/actions?query=branch%3Afix%2Frestore-published-changelog-1216."
+files[4]{path,scope}:
+  package-lock.json,project
+  package.json,project
+  test/install.acceptance.ts,project
+  test/published-changelog.test.ts,project
+tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  node --test --test-reporter=tap --test-concurrency=2 test/published-changelog.test.ts,project,codex-agent,"2026-12-16T02:36:49.491Z",local_mutation,fix/restore-published-changelog-1216
+docs[2]{path,scope}:
+  CHANGELOG.md,project
+  README.md,project
+github_close_reason: ""
+github_closed_at: ""
+github_created_at: "2026-12-16T00:33:37Z"
+github_link_only: false
+github_number: 99
+github_release: ""
+github_state: open
+github_state_reason: unspecified
+github_updated_at: "2026-12-16T00:33:53Z"
+github_url: "https://github.com/unbraind/pm-http/issues/99"
+body: "[Release PR #98](https://github.com/unbraind/pm-http/pull/98) merged as `faf7f5ddb0bf740c69ab78e75a080adb7acc03ca`. npm still reported `@unbrained/pm-http@2026.12.15` at verification. Its npm SHA-512 verified and `package/CHANGELOG.md` matched [v2026.12.15](https://github.com/unbraind/pm-http/blob/v2026.12.15/CHANGELOG.md) byte-for-byte.\n\nRead-only comparison against `CHANGELOG.md` at that exact merge and prior base `dcf8c7e86c6026eb8799f21db1d6bc6e4a656893`: 26 published dependency bullets (e.g. [#43](https://github.com/unbraind/pm-http/pull/43) and [#4](https://github.com/unbraind/pm-http/pull/4)) are absent in both files, and the 2026.11.19 packet-cost entry no longer carries its second reference in place. Four other historical headings changed display dates. This inherited drift is not introduced by the release merge, but that merge would carry it into the next npm artifact. Exact merge build/typecheck and 3 focused package-metadata/README tests passed; the issue is published release history, not runtime.\n\nExpected: preserve historical entries and references unless explicitly corrected with tag-backed evidence. Restore the missing lines or account for each verified disposition, compare generated and packed notes against the existing artifact, run the downstream changelog check, and verify stable regeneration. Related downstream rollout: https://github.com/unbraind/pm-changelog/issues/522."

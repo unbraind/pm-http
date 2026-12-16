@@ -63,7 +63,7 @@
     "eslint": "10.17.0",
     "fast-glob": "3.3.3",
     "jscpd": "5.4.3",
-    "pm-changelog": "2026.12.12",
+    "pm-changelog": "2026.12.15",
     "pm-ops": "2026.12.12",
     "typescript": "7.0.2",
     "yaml": "2.9.1"
@@ -111,6 +111,26 @@
     "examples": [
       "README.md"
     ]
+  },
+  "pmChangelog": {
+    "publishedSectionOverrides": {
+      "2026.12.4": {
+        "tag": "v2026.12.04",
+        "relocateDisplacedEntries": {}
+      },
+      "2026.11.26": {
+        "tag": "v2026.11.26",
+        "relocateDisplacedEntries": {}
+      },
+      "2026.11.24": {
+        "tag": "v2026.11.24",
+        "relocateDisplacedEntries": {}
+      },
+      "2026.11.20": {
+        "tag": "v2026.11.20",
+        "relocateDisplacedEntries": {}
+      }
+    }
   },
   "publishConfig": {
     "access": "public"
