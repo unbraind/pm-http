@@ -12,6 +12,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { devNull, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -408,6 +409,62 @@ test("coverage gate fails an unmeasured module on every dimension and drops the 
     assert.match(outcome.seen, new RegExp(`${dimension}: [\\d.]+% covered, 100% required`));
   }
   assert.equal(existsSync(join(root, "coverage")), false);
+});
+
+test("coverage gate merges split process coverage within a constrained reporter heap", () => {
+  const c8 = createRequire(import.meta.url).resolve("c8/bin/c8.js");
+  const ranges = Array.from({ length: 80_000 }, (_, offset) => ({
+    startOffset: offset, endOffset: offset + 1, count: offset % 2,
+  }));
+  const rightTest = COVERED_TEST.replace("both arms", "right arm").replace("  assert.equal(add(1, 2), 3);\n", "");
+  const root = fixtureProject("coverage-bounded-merge", {
+    "package.json": coverageManifest(FULL_THRESHOLDS),
+    "src/covered.ts": COVERED_SOURCE,
+    "noise.json": JSON.stringify({ result: [{
+      scriptId: "1", url: "node:coverage-fixture-unmeasured",
+      functions: [{ functionName: "unmeasured", isBlockCoverage: true, ranges: [
+        { startOffset: 0, endOffset: ranges.length, count: 1 }, ...ranges,
+      ] }],
+    }] }),
+    // Hard links model 24 excluded process reports with one copy on disk.
+    "test/left.test.ts": COVERED_TEST.replace("both arms", "left arm").replace("  assert.equal(add(0, 2), -2);\n", "") + [
+      'import { linkSync } from "node:fs";',
+      'import { join } from "node:path";',
+      'const counters = process.env.NODE_V8_COVERAGE;',
+      'assert.ok(counters);',
+      'for (let index = 0; index < 24; index++) {',
+      '  linkSync(new URL("../noise.json", import.meta.url), join(counters, `noise-${index}.json`));',
+      '}',
+      '',
+    ].join("\n"),
+    "test/right.test.ts": rightTest,
+    "bounded-reporter.mjs": [
+      'import { spawnSync } from "node:child_process";',
+      `const result = spawnSync(process.execPath, ["--max-old-space-size=64", ${JSON.stringify(c8)}, ...process.argv.slice(2)], { stdio: "inherit", timeout: 60_000 });`,
+      'if (result.error) throw result.error;',
+      'process.exitCode = result.status ?? 1;',
+      '',
+    ].join("\n"),
+  });
+  const runner = { executable: process.execPath, script: join(root, "bounded-reporter.mjs") };
+  const reports = join(root, "coverage");
+  const covered = capturedGate(root, runner);
+  assert.equal(covered.status, 0, covered.seen);
+  for (const file of ["coverage-summary.json", "coverage-final.json", "lcov.info"]) {
+    assert.ok(existsSync(join(reports, file)), file);
+  }
+
+  const removedTest = join(root, "test/right.test.ts");
+  rmSync(removedTest);
+  try {
+    const uncovered = capturedGate(root, runner);
+    assert.equal(uncovered.status, 1);
+    assert.match(uncovered.seen, /branches: [\d.]+% covered, 100% required/);
+    assert.equal(existsSync(reports), false);
+  } finally {
+    writeFileSync(removedTest, rightTest);
+  }
+  assert.equal(capturedGate(root, runner).status, 0);
 });
 
 test("coverage gate honors skipped directories inside a source tree", () => {

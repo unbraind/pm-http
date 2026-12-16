@@ -252,6 +252,7 @@ function runC8(root: string, config: CoverageGateConfig, inventory: SourceInvent
     runner.executable,
     [
       runner.script,
+      "--merge-async",
       "--all",
       "--temp-directory",
       join(root, "coverage", "tmp"),
