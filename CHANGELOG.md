@@ -1,11 +1,17 @@
 # Changelog
 
-## 2026.12.16 - 2026-12-16
+## Unreleased
 
 ### Fixed
 
 - Restore published changelog entries before shipping the merged 2026.12.16 release ([pm-http-github-3c83aae34e57-99](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-github-3c83aae34e57-99.toon))
 - Use incremental c8 coverage merging in the remaining package gates ([pm-http-github-db3225403a4b-492](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-github-db3225403a4b-492.toon))
+
+### Dependencies
+
+- Bump pm-ops
+
+## 2026.12.16 - 2026-12-16
 
 ### Dependencies
 
