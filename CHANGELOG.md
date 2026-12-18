@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.18 - 2026-12-18
+
+### Closed
+
+- Closed: Daily gated issue sync is failing ([pm-http-github-3c83aae34e57-108](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-github-3c83aae34e57-108.toon))
+
+### Dependencies
+
+- Bump unbraind/pm-github/.github/workflows/pm-github-sync.yml ([#113](https://github.com/unbraind/pm-http/pull/113))
+- Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#114](https://github.com/unbraind/pm-http/pull/114))
+- Bump the codeql-action group with 2 updates ([#112](https://github.com/unbraind/pm-http/pull/112))
+
 ## 2026.12.17 - 2026-12-17
 
 ### Fixed
