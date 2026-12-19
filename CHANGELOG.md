@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.19 - 2026-12-19
+
+### Fixed
+
+- Restore published changelog entries before shipping the merged 2026.12.16 release ([pm-http-github-3c83aae34e57-99](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-github-3c83aae34e57-99.toon))
+
 ## 2026.12.18 - 2026-12-18
 
 ### Closed
