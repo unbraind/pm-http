@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.22 - 2026-12-22
+
+### Dependencies
+
+- Bump pm-ops ([#123](https://github.com/unbraind/pm-http/pull/123))
+
 ## 2026.12.21 - 2026-12-21
 
 ### Dependencies
