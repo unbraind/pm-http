@@ -56,9 +56,13 @@ jobs:
         run: npm run identity:check
 
       - name: Full npm release gate
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: npm run release:check
 
       - name: Full Bun release gate
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: bun run release:check
 
       - name: Bun package graph smoke
