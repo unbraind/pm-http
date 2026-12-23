@@ -2,6 +2,10 @@
 
 ## 2026.12.23 - 2026-12-23
 
+### Fixed
+
+- Authenticate CI release lookups and continue merged releases from their tag ([pm-http-ci-token-continuation](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-ci-token-continuation.toon))
+
 ### Dependencies
 
 - Bump the dependencies group across 1 directory with 4 updates ([#121](https://github.com/unbraind/pm-http/pull/121))
