@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 2026.12.23 - 2026-12-23
 
 ### Dependencies
 
-- Bump the dependencies group across 1 directory with 4 updates
+- Bump the dependencies group across 1 directory with 4 updates ([#121](https://github.com/unbraind/pm-http/pull/121))
 
 ## 2026.12.22 - 2026-12-22
 
