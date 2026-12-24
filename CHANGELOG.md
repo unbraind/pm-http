@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 2026.12.24 - 2026-12-24
 
 ### Fixed
 
 - Authenticate CI release lookups and continue merged releases from their tag ([pm-http-ci-token-continuation](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-ci-token-continuation.toon))
+
+### Dependencies
+
+- Bump pm-changelog ([#127](https://github.com/unbraind/pm-http/pull/127))
 
 ## 2026.12.23 - 2026-12-23
 
