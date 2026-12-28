@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Other
+
+- Explain every option in the help ([pm-http-option-help](https://github.com/unbraind/pm-http/blob/main/.agents/pm/tasks/pm-http-option-help.toon))
+
 ## 2026.12.26 - 2026-12-26
 
 ### Fixed
