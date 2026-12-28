@@ -1,0 +1,20 @@
+id: pm-http-option-help
+title: Explain every option in the help
+description: "The help described an option by its own name and one example, the needed ones were not marked, and a refusal did not say which one was missing."
+type: Task
+status: in_progress
+priority: 2
+tags[2]: agent-ux,help
+created_at: "2026-12-28T10:43:33.181Z"
+updated_at: "2026-12-28T10:49:39.780Z"
+author: pi-agent
+estimated_minutes: 40
+acceptance_criteria: Every option and argument has an explanation; pm knows which options a command needs and names a missing one; an empty value is refused with the name of its option; a test keeps this
+comments[1]{created_at,author,text}:
+  "2026-12-28T10:49:02.520Z",pi-agent,"A table explains each option, switch and argument of the eight http commands; the needed options (url, reason, allow-mutation, status) are declared to pm so it refuses a call without them (missing_required_option), and an empty or non-numeric value is refused with the name of its option. The new help test lists the needed options per command; the command suites pass. No behaviour changed otherwise."
+files[2]{path,scope,note}:
+  src/commands.ts,project,"explanations, needed options and named refusals"
+  test/help.test.ts,project,keeps every option explained
+tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  node --test test/help.test.ts,project,pi-agent,"2026-12-28T10:49:00.858Z",local_mutation,fix/option-help
+body: ""
