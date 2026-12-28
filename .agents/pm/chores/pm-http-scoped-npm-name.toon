@@ -2,13 +2,19 @@ id: pm-http-scoped-npm-name
 title: Publish pm-http as @unbrained/pm-http
 description: npm rejected the first unscoped publish with E403 because pm-http is too similar to pmhttp. Adopt the owner-selected scoped npm coordinate while preserving extension identity and commands.
 type: Chore
-status: in_progress
+status: closed
 priority: 2
 tags[2]: npm,release
 created_at: "2026-11-15T20:03:28.345Z"
-updated_at: "2026-11-15T20:12:11.093Z"
+updated_at: "2026-12-28T15:19:46.330Z"
+closed_at: "2026-12-28T15:19:46.293Z"
+completed_at: "2026-11-15T22:09:33.000Z"
 author: codex-sol
 acceptance_criteria: "Scoped metadata, installation docs and release contracts agree; npm and Bun tarball consumers activate the extension and run a real synthetic investigation in fresh non-git trackers; targeted gates pass and a ready PR opens without merge or publication."
+release: v2026.11.19
+resolution: "Duplicate of the entry for this item, which the changelog already lists. The scoped HTTP package preserved its extension identity and completed a synthetic investigation with fresh npm and Bun consumers."
+expected_result: The acceptance criteria of this item are met on main.
+actual_result: "Checked on main on 2026-12-23: test/release-workflow.test.ts:82; docs/scoped-npm-validation.md:27; docs/scoped-npm-validation.md:47"
 comments[3]{created_at,author,text}:
   "2026-11-15T20:03:38.916Z",codex-sol,"Follow pm-lint PR 29: change npm metadata, lockfile, catalog npm link, SDK imports and installation paths only; preserve manifest, display name, commands, homepage and public publish access. The same pinned pm-ops workflow derives package coordinates from package.json; retain its inputs and pin. Verify npm/Bun pack and packed consumer investigations through npx/bunx, then targeted gates and changelog. Keep CI v2 workflows untouched; check the shared runner hold before pushing. No coverage source changes are planned."
   "2026-11-15T20:09:21.972Z",codex-sol,"Direct targeted tests pass 52/52; the same linked suite passes 52/52 through pm test with tracker context and source workspace. Typecheck, lint, scoped pack dry-run (47 files) and canonical publish-attestation verification pass. Metadata regression checks preserve the original homepage, public access, manifest name and display identity. The pinned caller derives its npm coordinate and retains defaults and approval. Packed npm/Bun investigations are still running; no merge or publication."
@@ -27,4 +33,5 @@ tests[2]{command,scope,timeout_seconds,pm_context_mode,workspace_context_mode,pr
 docs[2]{path,scope}:
   docs/scoped-npm-validation.md,project
   README.md,project
+close_reason: "Duplicate of the entry for this item, which the changelog already lists. The scoped HTTP package preserved its extension identity and completed a synthetic investigation with fresh npm and Bun consumers."
 body: ""

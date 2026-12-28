@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Other
+
+- Adopt the released reusable Daily Release caller ([pm-http-release-caller-rollout](https://github.com/unbraind/pm-http/blob/main/.agents/pm/tasks/pm-http-release-caller-rollout.toon)) (recorded late, declared release v2026.11.19)
+- Use the unbrained commit identity ([pm-http-identity-unbrained](https://github.com/unbraind/pm-http/blob/main/.agents/pm/chores/pm-http-identity-unbrained.toon)) (recorded late, declared release v2026.11.20)
+
+### Dependencies
+
+- Bump the pm-toolchain group with 3 updates ([#138](https://github.com/unbraind/pm-http/pull/138))
+
 ## 2026.12.28 - 2026-12-28
 
 ### Other

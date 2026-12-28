@@ -11,12 +11,12 @@ The npm package is `@unbrained/pm-http`. Manifest identity and catalog display n
 Requires Node 22.18+ or Bun and pm 2026.10.28+. The packed consumer host is pinned to 2026.10.28. With a host already installed and a tracker initialized:
 
 ```sh
-pm install npm:@unbrained/pm-http
+pm package install npm:@unbrained/pm-http
 # Equivalent current spelling:
 pm package install npm:@unbrained/pm-http
 ```
 
-The `npm:` prefix selects the registry. Bare `pm install @unbrained/pm-http` is interpreted as a local source by the pinned host. Package-manager installation alone does not activate the extension.
+The `npm:` prefix selects the registry. Bare `pm package install @unbrained/pm-http` is interpreted as a local source by the pinned host. Package-manager installation alone does not activate the extension.
 
 To start a fresh project outside any Git repository, choose npm or Bun.
 
@@ -44,8 +44,8 @@ bun add -g @unbrained/pm-http
 This extension has no standalone executable: `npx @unbrained/pm-http` and `bunx @unbrained/pm-http` cannot run it directly. Invoke the pm host in an initialized tracker instead:
 
 ```sh
-npx --package @unbrained/pm-cli pm install npm:@unbrained/pm-http
-bunx --bun --package @unbrained/pm-cli pm install npm:@unbrained/pm-http
+npx --package @unbrained/pm-cli pm package install npm:@unbrained/pm-http
+bunx --bun --package @unbrained/pm-cli pm package install npm:@unbrained/pm-http
 ```
 
 To evaluate a source commit, start in the checkout and install the packed archive in a fresh directory.
