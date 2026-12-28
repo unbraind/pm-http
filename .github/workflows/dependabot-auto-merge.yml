@@ -7,6 +7,11 @@ on: pull_request
 
 permissions: {}
 
+# Only the run for the newest commit of a pull request counts.
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   enable-auto-merge:
     if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository_owner == 'unbraind'
@@ -23,18 +28,20 @@ jobs:
       # pushed to it, waits for a review, and a merge that was already requested is withdrawn.
       - id: scope
         run: |
-          other="$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_SHA" --jq '
+          count() { gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_SHA" --jq '
             def changed: (.patch // "+?") | split("\n") | map(select(test("^[-+]")));
-            def only(line): changed | all(test("^[-+]\\s*(" + line + ")?\\s*$"));
+            def names(sign; name): changed | map(select(startswith(sign)) | capture(name).n) | sort;
+            def only(line; name): (changed | all(test("^[-+]\\s*(" + line + ")?\\s*$"))) and names("-"; name) == names("+"; name);
             def bump: .filename as $f | if .previous_filename then false
               elif $f | test("^(.*/)?(package-lock\\.json|npm-shrinkwrap\\.json|bun\\.lockb?|Cargo\\.lock)$|^CHANGELOG\\.md$|^selfhost\\.bundle$|^\\.agents/pm/.*\\.(toon|jsonl)$|^\\.agents/pm/merge-receipts/[^/]+\\.json$") then true
-              elif $f | test("(^|/)package\\.json$") then only("\"[^\"]+\": \"([~^<>=]*[0-9][^\" ]*|github:[^\" ]+#[0-9a-f]{40})\",?")
-              elif $f | test("(^|/)Cargo\\.toml$") then only("[A-Za-z0-9_-]+ = (\"[^\"]*\"|\\{ ?version = .*\\})")
-              elif $f | test("^\\.github/(workflows|actions)/") then only("(- )?uses: \\S+@\\S+( #.*)?")
-              elif $f | test("(^|/)Dockerfile[^/]*$") then only("FROM .*")
-              elif $f | test("(^|/)(docker-)?compose[^/]*\\.ya?ml$") then only("image: .*")
+              elif $f | test("(^|/)package\\.json$") then only("\"(?!(node|npm|bun|pnpm|yarn|pm)\")[^\"]+\": \"([~^<>=]*[0-9][^\" ]*|github:[^\" ]+#[0-9a-f]{40})\",?"; "(?<n>\"[^\"]+\")")
+              elif $f | test("(^|/)Cargo\\.toml$") then only("(?!rust-version )[A-Za-z0-9_-]+ = (\"[^\"]*\"|\\{ ?version = .*\\})"; "^.\\s*(?<n>\\S+)")
+              elif $f | test("^\\.github/(workflows|actions)/") then only("(- )?uses: \\S+@\\S+( #.*)?"; "uses: (?<n>[^@]+)@")
+              elif $f | test("(^|/)Dockerfile[^/]*$") then only("FROM .*"; "FROM (?<n>[^:@\\s]+)")
+              elif $f | test("(^|/)(docker-)?compose[^/]*\\.ya?ml$") then only("image: .*"; "image: (?<n>[^:@\\s]+)")
               else false end;
-            if (.files | length) >= 300 then "300" else [.files[] | select(bump | not) | .filename] | length | tostring end')" || other=unknown
+            if (.files | length) >= 300 then "300" else [.files[] | select(bump | not) | .filename] | length | tostring end'; }
+          other="$(count || { sleep "${RETRY_AFTER:-20}"; count; })" || other=unknown
           if [ "$other" = 0 ]; then echo "bump=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest == null')" != true ]; then
             gh pr merge --disable-auto "$PR_URL"
