@@ -2,13 +2,19 @@ id: pm-http-0wf8
 title: Standardize the release gate on owner approval with a daily release schedule
 description: "The caller still carries the pre-approval gate: no daily schedule, only the hourly reconcile, and release-enabled reads a package-specific repository variable that is not set. The owner has approved the package: it is first-published on npm and PM_RELEASE_APPROVED is set, so the caller moves to the fleet standard used by pm-brand and pm-glossary."
 type: Task
-status: in_progress
+status: closed
 priority: 2
 tags: []
 created_at: "2026-11-16T14:44:29.645Z"
-updated_at: "2026-11-16T16:31:33.460Z"
+updated_at: "2026-12-28T15:19:29.751Z"
+closed_at: "2026-12-28T15:19:29.729Z"
+completed_at: "2026-11-16T20:04:14.000Z"
 author: pi-glm
 acceptance_criteria: "The caller schedules a daily release cron next to the hourly reconcile; release-enabled requires the exact repository, main and vars.PM_RELEASE_APPROVED; The pinned reusable workflow SHA and its version comment stay unchanged; The workflow-contract tests assert the new gate and keep every other assertion"
+release: v2026.11.19
+resolution: "Duplicate of the entry for this item, which the changelog already lists. HTTP kept daily preparation and hourly reconciliation behind the repository, main branch, and owner-approval checks."
+expected_result: The acceptance criteria of this item are met on main.
+actual_result: "Checked on main on 2026-12-23: .github/workflows/release.yml:12; .github/workflows/release.yml:30; test/release-workflow.test.ts:73"
 comments[7]{created_at,author,text}:
   "2026-11-16T15:18:51.964Z",codex-sol,"Continuation: verified the existing worktree and remote branch state, preserved the earlier changes, and reused this item. Rerunning required gates to completion under the continuation author before committing results."
   "2026-11-16T15:25:12.152Z",codex-sol,"Root cause: only hourly reconciliation was scheduled, and release admission depended on an unset package-specific variable. Per owner approval, the npm first publish of @unbrained/pm-http and PM_RELEASE_APPROVED=true permit the standard daily caller. Added the daily cron and exact repository/main/owner-approval condition while preserving the reusable SHA, version comment, permissions and all other caller assertions."
@@ -27,4 +33,5 @@ tests[3]{command,scope,timeout_seconds,provenance{author,created_at,source_kind,
   "node --test test/release-workflow.test.ts && npm run changelog:check",project,900,codex-sol,"2026-11-16T15:53:17.529Z",local_mutation,ci/standard-release-gate
 docs[1]{path,scope}:
   docs/release-caller-rollout.md,project
+close_reason: "Duplicate of the entry for this item, which the changelog already lists. HTTP kept daily preparation and hourly reconciliation behind the repository, main branch, and owner-approval checks."
 body: ""
