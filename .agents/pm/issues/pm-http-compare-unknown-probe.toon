@@ -1,0 +1,26 @@
+id: pm-http-compare-unknown-probe
+title: Comparing a probe with a mistyped name looks like a clean result
+description: pm http compare TASK NAME answers with no comparisons and a complete receipt when the task has no probe of that name. An agent reads that as nothing violated.
+type: Issue
+status: closed
+priority: 2
+tags: []
+created_at: "2026-12-28T20:08:37.799Z"
+updated_at: "2026-12-28T20:16:23.251Z"
+closed_at: "2026-12-28T20:16:21.950Z"
+completed_at: "2026-12-28T20:16:21.950Z"
+author: claude-orchestrator
+estimated_minutes: 20
+acceptance_criteria: compare refuses a name that is no declared probe with probe_missing; a declared probe without a response still answers with no comparisons; the remedy names the command that lists the probes
+repro_steps: "Add a probe named api with a contract that its last response violates. Run pm http compare TASK apl --json: comparisons is empty and receipt.complete is true."
+resolution: "compare looks the probe up like send and preview, and refuses an unknown name with probe_missing. The remedy names the command that lists the declared probes."
+expected_result: The command refuses the name and says how to list the declared ones.
+actual_result: "A mistyped name is refused, a declared probe without a response has nothing to compare (test/http.test.ts)."
+files[3]{path,scope}:
+  src/api.ts,project
+  src/derive.ts,project
+  test/http.test.ts,project
+tests[1]{command,scope,timeout_seconds,provenance{author,created_at,source_kind,source_ref}}:
+  node --test test/http.test.ts,project,240,claude-orchestrator,"2026-12-28T20:08:51.457Z",local_mutation,fix/compare-unknown-probe
+close_reason: Comparing a probe refuses a name that the task does not have
+body: ""

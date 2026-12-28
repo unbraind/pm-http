@@ -1,3 +1,4 @@
+import { probeFrom } from './api.ts';
 import { matches } from './capture.ts';
 import { fitOutputEnvelope } from '@unbrained/pm-cli/sdk';
 import type { OutputEnvelopeFitReceipt } from '@unbrained/pm-cli/sdk';
@@ -46,9 +47,10 @@ export function missing(value: State): Missing[] {
 }
 /** Read every historical observation without execution, with explicit completeness. */
 export async function observations(item: string, options: Options) { const { value } = await new Store(options).read(item); return { revision: value.revision, observations: value.observations, historical: true, receipt: { complete: true, omitted: 0 } }; }
-/** Compare stored evidence in process without sending any request. */
+/** Compare stored evidence in process without sending any request. A name that is no probe is refused, because an empty answer reads like a clean one. */
 export async function compare(item: string, options: Options & { probe?: string }) {
   const { value } = await new Store(options).read(item);
+  if (options.probe !== undefined) probeFrom(value, options.probe);
   const rows = value.observations.filter(row => options.probe === undefined || row.probe === label(options.probe)).map(row => verdict(row, value.contracts.find(contract => contract.probe === row.probe), digest(value.probes.find(probe => probe.name === row.probe))));
   return { revision: value.revision, historical: true, comparisons: rows, receipt: { complete: true, omitted: 0 } };
 }
