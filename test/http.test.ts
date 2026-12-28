@@ -20,6 +20,8 @@ test('real no-git task records historical shape, compares contracts, and budgets
   status = 503; body = { ok: 'no' }; await send(f.item, 'api', { ...f.options, operationId: 'bad' });
   const verdicts = await compare(f.item, f.options); assert.deepEqual(verdicts.comparisons.map(v => v.result), ['satisfies', 'violates']);
   assert.deepEqual((await compare(f.item, { ...f.options, probe: 'api' })).comparisons[1].reasons, ['status', 'json-shape']);
+  assert.deepEqual((await compare(f.item, { ...f.options, probe: 'waiting' })).comparisons, [], 'a probe that was never sent has nothing to compare');
+  await assert.rejects(compare(f.item, { ...f.options, probe: 'apl' }), refuses('probe_missing'));
   const packet = await differencePacket(f.item, f.options); assert.ok(packet.estimatedTokens <= 1500); assert.equal(packet.estimatedTokens, tokens(packet));
   assert.match(JSON.stringify(packet), /first-bad-last-good/); assert.match(JSON.stringify(packet), /status/); assert.ok(packet.historical);
   const short = await differencePacket(f.item, { ...f.options, budget: 256 }); assert.ok(short.receipt.omitted > 0); assert.ok(tokens(short) <= 256);

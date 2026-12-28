@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Comparing a probe with a mistyped name looks like a clean result ([pm-http-compare-unknown-probe](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-compare-unknown-probe.toon))
+
 ### Other
 
 - Adopt the released reusable Daily Release caller ([pm-http-release-caller-rollout](https://github.com/unbraind/pm-http/blob/main/.agents/pm/tasks/pm-http-release-caller-rollout.toon)) (recorded late, declared release v2026.11.19)
