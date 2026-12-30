@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Other
+
+- Make the first pm-http investigation reproducible ([pm-http-first-use](https://github.com/unbraind/pm-http/blob/main/.agents/pm/tasks/pm-http-first-use.toon))
+
 ### Dependencies
 
 - Bump the pm-toolchain group with 3 updates ([#142](https://github.com/unbraind/pm-http/pull/142))
