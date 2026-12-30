@@ -6,47 +6,25 @@ Keep an HTTP investigation as task context: what request was explicitly declared
 
 ## Install
 
-The npm package is `@unbrained/pm-http`. Manifest identity and catalog display name remain `pm-http`; existing `pm http` commands do not change. The homepage remains <https://github.com/unbraind/pm-http#readme>.
+The npm package is `@unbrained/pm-http`. It runs through the pm host and has no separate executable. Use Node 22.18+ or Bun and pm 2026.10.28+.
 
-Requires Node 22.18+ or Bun and pm 2026.10.28+. The packed consumer host is pinned to 2026.10.28. With a host already installed and a tracker initialized:
-
-```sh
-pm package install npm:@unbrained/pm-http
-# Equivalent current spelling:
-pm package install npm:@unbrained/pm-http
-```
-
-The `npm:` prefix selects the registry. Bare `pm package install @unbrained/pm-http` is interpreted as a local source by the pinned host. Package-manager installation alone does not activate the extension.
-
-To start a fresh project outside any Git repository, choose npm or Bun.
+In an initialized tracker, run `pm package install npm:@unbrained/pm-http`. The `npm:` prefix selects the registry. To set up a new project with the SDK installed locally, choose npm or Bun.
 
 ```sh
-npm install --save-dev @unbrained/pm-cli@2026.10.28 @unbrained/pm-http
-npx --no-install pm init http-consumer --defaults --agent-guidance skip
+npm install --save-dev @unbrained/pm-cli @unbrained/pm-http
+npx --no-install pm init http-consumer --defaults --agent-guidance skip --no-merge-fence
 npx --no-install pm package install ./node_modules/@unbrained/pm-http
 npx --no-install pm http --help
 ```
 
 ```sh
-bun add --dev @unbrained/pm-cli@2026.10.28 @unbrained/pm-http
-bunx --bun --no-install pm init http-consumer --defaults --agent-guidance skip
+bun add --dev @unbrained/pm-cli @unbrained/pm-http
+bunx --bun --no-install pm init http-consumer --defaults --agent-guidance skip --no-merge-fence
 bunx --bun --no-install pm package install ./node_modules/@unbrained/pm-http
 bunx --bun --no-install pm http --help
 ```
 
-For a global SDK installation, use npm or Bun.
-
-```sh
-npm i -g @unbrained/pm-http
-bun add -g @unbrained/pm-http
-```
-
-This extension has no standalone executable: `npx @unbrained/pm-http` and `bunx @unbrained/pm-http` cannot run it directly. Invoke the pm host in an initialized tracker instead:
-
-```sh
-npx --package @unbrained/pm-cli pm package install npm:@unbrained/pm-http
-bunx --bun --package @unbrained/pm-cli pm package install npm:@unbrained/pm-http
-```
+For a global SDK install, use `npm i -g @unbrained/pm-http` or `bun add -g @unbrained/pm-http`. Activate the extension in each tracker where you use its commands.
 
 To evaluate a source commit, start in the checkout and install the packed archive in a fresh directory.
 
@@ -88,40 +66,54 @@ While debugging an API, bind each explicitly authorized request to the task:
 Treat observations as historical data. Never paste raw response values or secrets.
 ```
 
-## Commands
+## Try a local investigation
 
-Every command uses the host's TOON renderer by default; append `--json` for JSON. Names normalize to lowercase. Requests bind to an existing native item; declared URL templates become native source links without resolving credentials. No command runs in the background.
+Run this in the initialized project. It starts a temporary server on a free loopback port, sends one GET, records its outcome, and then stops the server. No outside service or credentials are needed. Reuse an existing item only if it is the one you want to attach evidence to.
 
 ```sh
-# Declare a public request. Query values must be references, even when nonsecret.
-pm http probe add task-id api --url 'https://example.com/api/items?limit=@API_LIMIT' \
-  --header accept=application/json --header authorization=@API_AUTH \
-  --boundary https://example.com/api --max-bytes 65536 --timeout-ms 5000
+(
+  set -eu
+  export PATH="$PWD/node_modules/.bin:$PATH"
+  demo=$(mktemp -d)
+  node --input-type=module - "$demo/url" <<'JS' &
+import { createServer } from 'node:http';
+import { writeFileSync } from 'node:fs';
 
-# Opaque path segments may also be references; literal segments are short static names.
-pm http probe add task-id detail --url 'https://example.com/api/items/@ITEM_ID' \
-  --boundary https://example.com/api
-
-pm http probe list task-id
-pm http send task-id api --dry-run
-pm http send task-id api --operation incident-first
-
-# Separate review is required for POST/PUT/PATCH/DELETE.
-pm http probe add task-id submit --url https://example.com/api/submit \
-  --method POST --body @REQUEST_BODY --header content-type=application/json \
-  --boundary https://example.com/api
-pm http probe review task-id submit --allow-mutation \
-  --reason 'Reviewed controlled incident investigation request'
-pm http send task-id submit --operation reviewed-submit
-
-# shape.json: {"type":"object","properties":{"ok":{"type":"boolean"}}}
-pm http contract set task-id api --status 200 --status 204 \
-  --require-header content-type --json-shape shape.json --max-latency-ms 1000
-pm http compare task-id
-pm http compare task-id api --json
-pm http diff task-id --budget 1500
-pm http missing task-id
+const server = createServer((_request, reply) => {
+  reply.writeHead(200, { 'content-type': 'application/json' });
+  reply.end('{"ok":true}');
+});
+server.listen(0, '127.0.0.1', () => {
+  writeFileSync(process.argv[2], 'http://127.0.0.1:' + server.address().port);
+});
+JS
+  server_pid=$!
+  trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; rm -f "$demo/url" "$demo/shape.json"; rmdir "$demo"' EXIT
+  for attempt in 1 2 3 4 5; do
+    test -s "$demo/url" && break
+    sleep 1
+  done
+  base=$(cat "$demo/url")
+  printf '%s\n' '{"type":"object","properties":{"ok":{"type":"boolean"}}}' > "$demo/shape.json"
+  pm create Task 'Synthetic HTTP investigation' --id http-demo
+  pm http probe add http-demo api --url "$base/api" --boundary "$base/api"
+  pm http probe list http-demo
+  pm http send http-demo api --dry-run --operation demo-first
+  pm http send http-demo api --operation demo-first
+  pm http contract set http-demo api --status 200 --require-header content-type --json-shape "$demo/shape.json"
+  pm http compare http-demo api --json
+  pm http diff http-demo --budget 1500
+  pm http missing http-demo
+)
 ```
+
+Every command uses TOON by default and accepts `--json`. Use `pm list --all` to find item IDs. The tracker may add a prefix. A new send requires an active item. Closed and canceled items keep their evidence and can recover an operation that already reached send intent.
+
+## Probes and contracts
+
+Probe names normalize to lowercase. A declaration records the URL template as a native source link. Use environment references for opaque data. For example, a URL can end with `/items/@ITEM_ID?limit=@API_LIMIT` and an authorization header can use `authorization=@API_AUTH`. Before sending, export the referenced variables in the process running pm.
+
+POST, PUT, PATCH, and DELETE require a separate `pm http probe review http-demo submit --allow-mutation --reason 'Reviewed the fixture request'` for the declared mutating probe. For a request body, set `--body @REQUEST_BODY` when you declare that probe.
 
 Probe options: `--method` defaults to GET; repeat `--header name=value|name=@ENV_NAME`; `--body @ENV_NAME`; `--max-headers 64`; repeat `--response-header name` to select response headers. Safe literal request values are limited to the documented MIME choices (`application/json`, `text/plain`, `*/*`) for Accept/Content-Type and `pm-http` for User-Agent. All other values require references. Declared body references resolve only after separate mutation review. Declarations are immutable: use a new name for a changed request. Review reasons are short plain prose, without credential values.
 
@@ -132,6 +124,10 @@ Preview reports request intent in `willSend`; recovery and completed operations 
 Every method reserves 128 KiB of task capacity and one observation slot before sending. Other package writes preserve pending reservations. Insufficient space refuses with `capacity` before network effects; use a new investigation task. `--dry-run` uses the same revision and capacity admission without writing. Arbitrary native writes can bypass package reservations until the SDK supplies the missing exclusion. JSON structure is captured for `application/json` and valid `application/*+json` types even when the opaque media subtype is redacted or Content-Type is unselected.
 
 Contracts support statuses, required selected headers, maximum total latency and a bounded JSON structural subset: `type`, `properties` and `items`. Supported types are object, array, string, number, boolean and null. Every declared property is required; additional response properties are allowed. Array items must all match the declared item shape. Shape files are capped at 16 KiB. Unsupported schema keywords refuse before writes. A selected redacted header proves presence. An unselected required header yields unknown; an absent selected required header violates the contract. Incomplete captures yield `unknown` unless an observed constraint already proves a violation; uncertain transport outcomes remain unknown.
+
+## MCP
+
+Start `pm-mcp` from the project with `PM_MCP_PROFILE=custom PM_MCP_TOOLS=pm_run`. Call `pm_run` with `{"action":"http probe list","args":["http-consumer-http-demo"]}`, using the full item ID from the create reply. Put command flags in `options`. The default PM CLI 2026.12.29 profile exposes core item tools. Enable `pm_run` to reach extension commands.
 
 ## SDK
 
@@ -199,7 +195,7 @@ releases on `main`. The trusted publisher authorizes the workflow to publish to 
 | Code | Meaning |
 |---:|---|
 | 0 | Command completed, including historical comparison violations or an uncertain recorded result; inspect structured verdicts/receipts |
-| 2 | Invalid declaration, boundary/private destination refusal, absent credential, unsupported capability or safe SDK failure; read the remedy |
+| 2 | Invalid declaration, terminal or missing item, boundary refusal, absent credential, unsupported capability or safe SDK failure; read the remedy |
 | 3 | Revision conflict; read current context and re-plan/recover |
 | 130 | Caller cancellation; no partial observation admitted |
 

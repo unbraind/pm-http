@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Dependencies
+
+- Bump the pm-toolchain group with 3 updates ([#142](https://github.com/unbraind/pm-http/pull/142))
+
 ## 2026.12.29 - 2026-12-29
 
 ### Fixed

@@ -13,6 +13,15 @@ function text(value: unknown, name: string): string { requireInput(typeof value 
 function texts(value: unknown, name: string): string[] { return value === undefined ? [] : (Array.isArray(value) ? value : [value]).map(entry => text(entry, name)); }
 /** Parse an optional integral flag without silently accepting empty inputs; a refusal names the flag. */
 function number(value: unknown, name: string): number | undefined { if (value === undefined) return undefined; requireInput(typeof value === 'string' && /^\d+$/.test(value), `${name} needs a nonnegative integer`); const parsed = Number(value); requireInput(Number.isSafeInteger(parsed), 'Numeric flag exceeds the safe integer range'); return parsed; }
+/** Read a contract shape without exposing the source path or malformed content. */
+async function readShapeFile(path: string): Promise<unknown> {
+  let bytes: Buffer;
+  try { bytes = await readFile(path); }
+  catch { throw new HttpError('shape_read', 'Contract shape file could not be read', 'Supply a readable JSON file with --json-shape'); }
+  requireInput(bytes.length <= 16384, 'Contract shape file exceeds 16384 bytes');
+  try { return JSON.parse(bytes.toString('utf8')) as unknown; }
+  catch { throw new HttpError('shape_json', 'Contract shape file is not valid JSON', 'Correct the JSON file supplied with --json-shape'); }
+}
 /** Convert one refusal into the native host's safe expected-error contract. */
 function expected(error: unknown) {
   const refusal = failure(error);
@@ -32,8 +41,7 @@ export async function runCommand(command: string, ctx: CommandHandlerContext): P
     if (command === 'probe list') return await listProbes(item, options);
     if (command === 'send') return await (flags.dryRun === true ? preview : send)(item, text(ctx.args[1], 'The probe name'), options);
     if (command === 'contract set') {
-      let shape: unknown;
-      if (flags.jsonShape !== undefined) { const bytes = await readFile(text(flags.jsonShape, '--json-shape')); requireInput(bytes.length <= 16384, 'Contract shape file exceeds 16384 bytes'); shape = JSON.parse(bytes.toString('utf8')) as unknown; }
+      const shape = flags.jsonShape === undefined ? undefined : await readShapeFile(text(flags.jsonShape, '--json-shape'));
       return await setContract(item, text(ctx.args[1], 'The probe name'), { statuses: texts(flags.status, '--status').map(value => number(value, '--status')!), shape, headers: texts(flags.requireHeader, '--require-header'), maxLatencyMs: number(flags.maxLatencyMs, '--max-latency-ms') }, options);
     }
     if (command === 'compare') return await compare(item, { ...options, probe: ctx.args[1] });

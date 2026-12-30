@@ -82,3 +82,18 @@ test('native host refuses literal secrets without echoing query, header, userinf
   });
   assert.equal((await contents(f.workspace)).includes(secret), false);
 });
+
+test('contract shape file errors name the option without leaking the path or file contents', async t => {
+  const f = await tracker(t);
+  const path = join(f.root, 'shape.json');
+  const ctx: CommandHandlerContext = { command: 'http', pm_root: f.workspace, args: [f.item, 'api'], options: { status: '200', jsonShape: path }, global: { author: 'fixture' } };
+  await assert.rejects(runCommand('contract set', ctx), {
+    exitCode: 2, code: 'shape_read',
+    message: 'http shape_read: Contract shape file could not be read. Remedy: Supply a readable JSON file with --json-shape',
+  });
+  await writeFile(path, 'Malformed fixture content');
+  await assert.rejects(runCommand('contract set', ctx), {
+    exitCode: 2, code: 'shape_json',
+    message: 'http shape_json: Contract shape file is not valid JSON. Remedy: Correct the JSON file supplied with --json-shape',
+  });
+});

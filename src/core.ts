@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { encode } from '@toon-format/toon';
-import { PmCliError, EXIT_CODE, OutputEnvelopeFitError, estimatePmOutputTokens } from '@unbrained/pm-cli/sdk';
+import { isPmCliExpectedError, PmCliError, EXIT_CODE, OutputEnvelopeFitError, estimatePmOutputTokens } from '@unbrained/pm-cli/sdk';
 
 /** Typed refusal with no raw network, environment or SDK diagnostic. */
 export class HttpError extends Error {
@@ -48,6 +48,9 @@ export function label(value: string): string { requireInput(/^[a-zA-Z][a-zA-Z0-9
 export function failure(error: unknown): HttpError {
   if (error instanceof HttpError) return error;
   if (error instanceof OutputEnvelopeFitError) return new HttpError(error.code, 'A verified HTTP packet could not be fitted', error.code === 'output_envelope_infeasible' ? 'Increase --budget to contain the complete omission receipt' : 'Read complete evidence with pm http missing and the observations SDK; report the fitting refusal');
+  if (isPmCliExpectedError(error) && (error.code === 'item_not_found' || error.code === 'item_deleted')) {
+    return new HttpError(error.code, error.code === 'item_deleted' ? 'The investigation item was deleted' : 'The investigation item was not found', 'Run pm list --all and use an existing item ID.');
+  }
   if (error instanceof PmCliError && error.exitCode === EXIT_CODE.CONFLICT) return new HttpError('conflict', 'Another writer holds or changed the target', 'Wait for the writer, read current context and explicitly resume with the same operation identity');
   return new HttpError('sdk', 'HTTP context SDK operation failed', 'Check tracker health, access and registered schema; retry the same operation identity');
 }

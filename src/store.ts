@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { acquireLockLease, commitItemMutations, PmClient, readSettings, selectImportAuthor } from '@unbrained/pm-cli/sdk';
+import { acquireLockLease, commitItemMutations, normalizeStatusInput, PmClient, readSettings, resolveRuntimeStatusRegistry, selectImportAuthor } from '@unbrained/pm-cli/sdk';
 import type { GetResult } from '@unbrained/pm-cli/sdk';
 import type { SchemaFieldDefinition } from '@unbrained/pm-cli/sdk/authoring';
 import type { Options, State } from './types.ts';
@@ -24,6 +24,12 @@ export function capacity(value: State): void {
   const reserved = pending.reduce((total, plan) => { const bytes = plan.reservedBytes ?? 0; if (!Number.isSafeInteger(bytes) || bytes < 0) throw new HttpError('capacity', 'Pending response reservation is malformed', 'Inspect the journal before declaring a new operation'); return total + bytes; }, 0);
   const transitions = pending.reduce((total, plan) => total + (plan.stage === 'planned' ? 3 : plan.stage === 'sending' ? 2 : 1), 0);
   if (!Number.isSafeInteger(value.revision + transitions) || value.probes.length > 32 || value.plans.length > 128 || value.observations.length + pending.length > 128 || Buffer.byteLength(JSON.stringify(value)) + reserved > 1048576) throw new HttpError('capacity', 'Task cannot retain the bounded HTTP result', 'Use a new investigation task before sending; in-flight result reservations cannot be consumed');
+}
+/** Reject new network effects for native terminal statuses, including custom ones. */
+export function assertSendable(status: string | undefined, registry: ReturnType<typeof resolveRuntimeStatusRegistry>): void {
+  if (registry.terminal_statuses.has(normalizeStatusInput(status, registry) ?? status ?? registry.open_status)) {
+    throw new HttpError('item_closed', 'The investigation item is terminal', 'Reopen the item or use an active investigation for a new request');
+  }
 }
 /** Process-local admission queues avoid overlapping SDK lock publication windows. */
 const queues = new Map<string, Promise<void>>();
@@ -61,6 +67,12 @@ export class Store {
     // Full native reads preserve historical fields even if their registry entry was removed.
     const result = await this.client.get(id, { outputInclude: 'full', outputBudget: 'unbounded', outputLimit: 'unbounded' }) as GetResult;
     return { id: result.item.id, item: result.item, value: state(result.item.http_state) };
+  }
+  /** Read native lifecycle roles before inspecting the final send target. */
+  async statusRegistry(): Promise<ReturnType<typeof resolveRuntimeStatusRegistry>> {
+    const { statuses } = await this.client.schemaList();
+    const definitions = [...statuses.builtin, ...statuses.custom] as Parameters<typeof resolveRuntimeStatusRegistry>[0]['statuses'];
+    return resolveRuntimeStatusRegistry({ version: 1, files: {}, statuses: definitions, fields: [], workflow: {}, unknown_field_policy: 'allow' });
   }
   /** Guard one package operation with an SDK lease independent of the native item lock. */
   async locked<T>(key: string, action: () => Promise<T>): Promise<T> {
