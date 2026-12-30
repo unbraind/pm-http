@@ -27,7 +27,8 @@ export function capacity(value: State): void {
 }
 /** Reject new network effects for native terminal statuses, including custom ones. */
 export function assertSendable(status: string | undefined, registry: ReturnType<typeof resolveRuntimeStatusRegistry>): void {
-  if (registry.terminal_statuses.has(normalizeStatusInput(status, registry) ?? status ?? registry.open_status)) {
+  const terminalStatuses: ReadonlySet<string | undefined> = registry.terminal_statuses;
+  if (terminalStatuses.has(normalizeStatusInput(status, registry))) {
     throw new HttpError('item_closed', 'The investigation item is terminal', 'Reopen the item or use an active investigation for a new request');
   }
 }
