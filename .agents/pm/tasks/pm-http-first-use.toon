@@ -1,0 +1,32 @@
+id: pm-http-first-use
+title: Make the first pm-http investigation reproducible
+description: Exercise the published and packed extension as a new user and fix verified problems.
+type: Task
+status: closed
+priority: 2
+tags: []
+created_at: "2026-12-30T01:39:11.940Z"
+updated_at: "2026-12-30T02:00:10.402Z"
+closed_at: "2026-12-30T02:00:06.435Z"
+completed_at: "2026-12-30T02:00:06.435Z"
+author: codex-agent
+resolution: "The README has an investigation that runs from an empty project, and the MCP route is described"
+expected_result: The acceptance criteria hold
+actual_result: "Own run of all README blocks for users with the packed package: every command works"
+comments[3]{created_at,author,text}:
+  "2026-12-30T01:39:18.012Z",codex-agent,Trying both package managers and a loopback-only investigation in new trackers.
+  "2026-12-30T01:47:42.717Z",codex-agent,Five regressions failed before their respective fixes and passed afterward. Published and packed 2026.12.29 activated with npm and Bun under PM CLI 2026.12.29. The fixed loopback walkthrough also passed at the 2026.10.28 minimum. Two concurrent operations and a custom-profile MCP operation produced three requests. A closed-item replay returned the stored response without a fourth call. A packet remained complete after adding a thousand tasks. Missing and deleted IDs and unreadable shape files now give targeted remedies; accented review prose succeeds.
+  "2026-12-30T01:52:25.313Z",codex-agent,Quick CI executed 177 passing tests and rejected 99.78 percent branch coverage in the new Store status fallback. The follow-up uses SDK normalization directly against the registry terminal set and avoids fallback branches. The five linked regressions passed again.
+files[6]{path,scope}:
+  src/api.ts,project
+  src/commands.ts,project
+  src/core.ts,project
+  src/store.ts,project
+  test/commands.test.ts,project
+  test/state.test.ts,project
+tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  "node --test --test-concurrency=2 --test-name-pattern=\"terminal items|closing a task|missing and deleted|accented prose|contract shape file errors\" test/state.test.ts test/commands.test.ts",project,codex-agent,"2026-12-30T01:47:35.126Z",local_mutation,fix/first-use
+docs[1]{path,scope}:
+  README.md,project
+close_reason: Checked by the orchestrator with its own tests
+body: ""

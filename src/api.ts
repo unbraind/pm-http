@@ -3,7 +3,7 @@ import { contractShape } from './capture.ts';
 import { digest, HttpError, label, requireInput, bound } from './core.ts';
 import { makeProbe, requestFor } from './policy.ts';
 import { capture, uncertain } from './transport.ts';
-import { Store, assertRevision, capacity, targetDigest, RESPONSE_RESERVATION } from './store.ts';
+import { Store, assertRevision, assertSendable, capacity, targetDigest, RESPONSE_RESERVATION } from './store.ts';
 import type { Contract, Observation, Options, Plan, Probe, ProbeInput, State, Step } from './types.ts';
 
 /** Locate a canonical probe with prototype-safe lookup. */
@@ -39,26 +39,34 @@ export async function addProbe(item: string, name: string, input: ProbeInput, op
 }
 /** Record separate mutation review with attributed author and an explicit reason. */
 export async function reviewProbe(item: string, name: string, reason: string, options: Options) {
-  requireInput(reason.trim().length >= 8 && reason.length <= 256 && /^[a-zA-Z .,;:-]+$/.test(reason), 'Review reason must be 8 to 256 plain prose characters without secret values');
+  requireInput(reason.trim().length >= 8 && reason.length <= 256 && /^[\p{L} .,;:-]+$/u.test(reason), 'Review reason must be 8 to 256 plain prose characters without secret values');
   const store = new Store(options); store.writable(); const author = await store.author();
   const value = await store.change(item, current => { const probe = probeFrom(current, name); if (probe.review !== undefined) { requireInput(probe.review.author === author && probe.review.reason === reason, 'Mutation review already exists with a different identity or reason'); if (probe.review.allowMutation === true) return false; } probe.review = { allowMutation: true, author, reason, at: new Date().toISOString() }; return true; }, 'Recorded explicit reviewed HTTP mutation capability');
   return { probe: probeFrom(value, name), revision: value.revision };
 }
 /** List complete declarations with a source-completeness receipt. */
 export async function listProbes(item: string, options: Options) { const { value } = await new Store(options).read(item); return { revision: value.revision, probes: value.probes, receipt: { complete: true, omitted: 0 } }; }
+/** Allow recovery of completed or uncertain operations independently of item status. */
+async function checkSendStatus(store: Store, status: string | undefined, previous: Plan | undefined): Promise<boolean> {
+  const willSend = previous === undefined || previous.stage === 'planned';
+  if (willSend) assertSendable(status, await store.statusRegistry());
+  return willSend;
+}
 /** Preview the same request planner used by send, without resolving credentials or writing. */
 export async function preview(item: string, name: string, options: Options) {
-  const { value, item: target } = await new Store(options).read(item); const probe = probeFrom(value, name); const request = requestFor(probe, false);
+  const store = new Store(options); const { value, item: target } = await store.read(item); const probe = probeFrom(value, name); const request = requestFor(probe, false);
   const operation = options.operationId ?? randomUUID(); admitPlan(structuredClone(value), probe, operation, options.expectedRevision, targetDigest(target, operation));
   const previous = value.plans.find(entry => entry.id === operation);
   if (previous?.stage === 'planned') assertPlanGuard(value, previous, previous, options.expectedRevision ?? previous.expectedRevision, 1, targetDigest(target, operation));
-  return { operation: options.operationId, willSend: previous === undefined || previous.stage === 'planned', revision: value.revision, method: probe.method, url: request.url.href, headers: request.headers, body: probe.body, boundary: probe.boundary, maxBytes: probe.maxBytes, timeoutMs: probe.timeoutMs, credentials: 'environment names only' };
+  const willSend = await checkSendStatus(store, target.status, previous);
+  return { operation: options.operationId, willSend, revision: value.revision, method: probe.method, url: request.url.href, headers: request.headers, body: probe.body, boundary: probe.boundary, maxBytes: probe.maxBytes, timeoutMs: probe.timeoutMs, credentials: 'environment names only' };
 }
 /** Send using a durable intent; uncertain interrupted sends converge without replaying the request. */
 export async function send(item: string, name: string, options: Options): Promise<{ observation: Observation; operation: string }> {
   const store = new Store(options); store.writable(); const id = options.operationId ?? randomUUID();
   const initial = await store.read(item); const probe = probeFrom(initial.value, name); requestFor(probe, false);
   admitPlan(structuredClone(initial.value), probe, id, options.expectedRevision, targetDigest(initial.item, id));
+  await checkSendStatus(store, initial.item.status, initial.value.plans.find(entry => entry.id === id));
   // Invocation guards survive in the journal; subsequent writes merge only within their admission policy.
   const journal = new Store({ ...options, expectedRevision: undefined });
   /** Label post-effect audit comments for human readers, never for ownership or guard exemptions. */
@@ -107,12 +115,14 @@ export async function send(item: string, name: string, options: Options): Promis
       const readyTarget = await journal.read(initial.id);
       await step('sending');
       try {
+        const statuses = await journal.statusRegistry();
         const fresh = await journal.read(initial.id); validate(fresh.value); capacity(fresh.value);
         const guard = fresh.value.plans.find(entry => entry.id === id);
         if (callerRevision !== undefined) {
           if (digest(fresh.item) !== digest(readyTarget.item) || digest(fresh.value) !== digest(current)) throw new HttpError('conflict', 'Native target changed immediately before send', 'Read current context and declare a new operation', { reason: 'stale_revision' });
         }
         assertPlanGuard(fresh.value, guard, plan, callerRevision, 2, callerRevision === undefined ? undefined : targetDigest(fresh.item, id));
+        assertSendable(fresh.item.status, statuses);
         observation = await capture(id, probe, options.signal);
       }
       catch (error) { await cancel(); throw error; }
