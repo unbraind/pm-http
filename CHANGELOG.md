@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The daily issue sync fails with the pinned pm-github ([pm-http-sync-pin-2026-12-30](https://github.com/unbraind/pm-http/blob/main/.agents/pm/issues/pm-http-sync-pin-2026-12-30.toon))
+
+### Dependencies
+
+- Bump minimatch from 11.0.12 to 11.0.31 ([#147](https://github.com/unbraind/pm-http/pull/147))
+
 ## 2026.12.31 - 2026-12-31
 
 ### Dependencies
