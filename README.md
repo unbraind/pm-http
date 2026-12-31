@@ -178,8 +178,10 @@ See [measured ten-request investigation](docs/real-data.md) and [architecture](A
 npm run release:check
 bun run release:check
 npm run test:revert
-npm run test:real-data  # explicit public read-only requests, at most 20
+npm run test:real-data
 ```
+
+`npm run test:real-data` makes at most 20 explicit, read-only requests to public endpoints.
 
 Release checks enforce 100% statements/branches/functions/lines across every authored source and tooling module, documented declarations, ESLint, zero duplication, production audit, an allowlisted package, generated pm-changelog output, publication attestation and packed consumers. Historical function proofs use the source checkout's Git history. Revert tests remove individual safety protections only in disposable copies and require behavioral failures, then rerun restored passing behavior. Tests use real SDK temp trackers and real node:http/HTTPS servers.
 
