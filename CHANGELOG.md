@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2027.1.1 - 2027-01-01
 
 ### Fixed
 
@@ -8,6 +8,8 @@
 
 ### Dependencies
 
+- Bump jscpd ([#150](https://github.com/unbraind/pm-http/pull/150))
+- Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#149](https://github.com/unbraind/pm-http/pull/149))
 - Bump minimatch from 11.0.12 to 11.0.31 ([#147](https://github.com/unbraind/pm-http/pull/147))
 
 ## 2026.12.31 - 2026-12-31
